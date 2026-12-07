@@ -269,3 +269,28 @@ if (finePointer && !reduceMotion) {
   marquee.addEventListener('pointerup', end);
   marquee.addEventListener('pointercancel', end);
 })();
+
+// ── Mobile bar: match the colour of the section behind it ──
+(() => {
+  const bar = document.querySelector('.mobile-bar');
+  if (!bar) return;
+  const zones = [
+    ['.story', 'dark'], ['.supply', 'dark'], ['.cta', 'rust'], ['.site-footer', 'dark'],
+  ].map(([sel, tone]) => [document.querySelector(sel), tone]).filter(([el]) => el);
+  let ticking = false;
+  function update() {
+    ticking = false;
+    if (getComputedStyle(bar).display === 'none') return;
+    const y = window.innerHeight - bar.offsetHeight / 2;
+    let tone = 'light';
+    for (const [el, t] of zones) {
+      const r = el.getBoundingClientRect();
+      if (r.top <= y && r.bottom >= y) { tone = t; break; }
+    }
+    if (bar.dataset.tone !== tone) bar.dataset.tone = tone;
+  }
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', req);
+  update();
+})();
