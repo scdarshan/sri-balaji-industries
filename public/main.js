@@ -1,181 +1,153 @@
 /* =====================================================
-   Sri Balaji Industries – main.js  v2.0
+   Sri Balaji Industries – main.js v3
    ===================================================== */
+document.documentElement.classList.add('js');
 
-/* ── Dynamic copyright year ───────────────────────── */
+/* ── Year + years-of-experience (founded 2002) ─────── */
+const thisYear = new Date().getFullYear();
 const yearEl = document.getElementById('copyrightYear');
-if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-/* ── Mobile menu toggle ───────────────────────────── */
-const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-const navUl         = document.querySelector('nav ul');
-
-if (mobileMenuBtn && navUl) {
-  mobileMenuBtn.addEventListener('click', function () {
-    const isExpanded = navUl.classList.toggle('show');
-    mobileMenuBtn.setAttribute('aria-expanded', String(isExpanded));
-  });
-
-  // Close menu when any nav link is clicked
-  navUl.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navUl.classList.remove('show');
-      mobileMenuBtn.setAttribute('aria-expanded', 'false');
-    });
-  });
-}
-
-/* ── Smooth scrolling for anchor links ───────────────*/
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function (e) {
-    const targetId = this.getAttribute('href');
-    if (targetId === '#') return;
-    const target = document.querySelector(targetId);
-    if (target) {
-      e.preventDefault();
-      window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
-    }
-  });
+if (yearEl) yearEl.textContent = thisYear;
+document.querySelectorAll('.js-years').forEach(el => {
+  const years = thisYear - 2002;
+  el.textContent = years;
+  if (el.dataset.target) el.dataset.target = years;
 });
 
-/* ── Sticky header hide-on-scroll-down ──────────────
-   Header stays visible when mobile menu is open.      */
-let lastScrollTop = 0;
-const header      = document.querySelector('header');
+/* ── Mobile menu ───────────────────────────────────── */
+const menuBtn = document.querySelector('.menu-toggle');
+const nav = document.getElementById('site-nav');
 
-window.addEventListener('scroll', function () {
-  // Don't hide header when mobile menu is open
-  if (navUl && navUl.classList.contains('show')) return;
-
-  const current = Math.max(window.pageYOffset, 0);
-  header.style.top       = current > lastScrollTop && current > 80 ? '-100px' : '0';
-  header.style.boxShadow = current > 50
-    ? '0 2px 10px rgba(0,0,0,0.15)'
-    : 'none';
-  lastScrollTop = current;
-}, { passive: true });
-
-/* ── Active nav link on scroll ───────────────────── */
-const sections  = document.querySelectorAll('section[id]');
-const navLinks  = document.querySelectorAll('nav a');
-
-window.addEventListener('scroll', () => {
-  let current = '';
-  sections.forEach(section => {
-    if (window.scrollY >= section.offsetTop - 150) {
-      current = section.getAttribute('id');
-    }
-  });
-  navLinks.forEach(link => {
-    link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
-  });
-}, { passive: true });
-
-/* ── Animated counter ────────────────────────────────
-   Reads data-target (number) and data-suffix (string).
-   Preserves suffixes like "+", "k+", "%" correctly.   */
-function animateCounter(el, target, suffix, duration = 2000) {
-  const increment = target / (duration / 16);
-  let   current   = 0;
-
-  const timer = setInterval(() => {
-    current += increment;
-    if (current >= target) {
-      clearInterval(timer);
-      current = target;
-    }
-    el.textContent = Math.floor(current) + suffix;
-  }, 16);
+function setMenu(open) {
+  if (!menuBtn || !nav) return;
+  nav.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
 }
 
-function initCounters() {
-  const statsSection = document.querySelector('.stats');
-  if (!statsSection || statsSection.classList.contains('counted')) return;
+if (menuBtn && nav) {
+  menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  document.addEventListener('click', e => {
+    if (nav.classList.contains('open') && !nav.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false);
+  });
+  window.matchMedia('(min-width: 900px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+}
 
-  const rect = statsSection.getBoundingClientRect();
-  if (rect.top <= window.innerHeight && rect.bottom >= 0) {
-    statsSection.classList.add('counted');
-    document.querySelectorAll('.counter').forEach(el => {
-      const target = parseInt(el.getAttribute('data-target'), 10);
-      const suffix = el.getAttribute('data-suffix') || '';
-      el.textContent = '0' + suffix;        // reset first
-      animateCounter(el, target, suffix);
+/* ── Active nav link while scrolling ───────────────── */
+const navLinks = document.querySelectorAll('.site-nav ul a');
+const sections = ['#home', ...[...navLinks].map(a => a.getAttribute('href'))]
+  .map(sel => document.querySelector(sel)).filter(Boolean);
+
+if ('IntersectionObserver' in window && sections.length) {
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
     });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => spy.observe(s));
+}
+
+/* ── Reveal on scroll + counters ───────────────────── */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target, 10);
+  if (!target || reduceMotion) return;
+  const duration = 1600;
+  const start = performance.now();
+  const step = now => {
+    const p = Math.min((now - start) / duration, 1);
+    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+if ('IntersectionObserver' in window) {
+  const revealer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('in');
+      obs.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revealer.observe(el));
+
+  const counterObs = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.querySelectorAll('.counter').forEach(animateCounter);
+      obs.unobserve(entry.target);
+    });
+  }, { threshold: 0.4 });
+  const stats = document.querySelector('.stats');
+  if (stats) counterObs.observe(stats);
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+}
+
+/* ── Contact form ──────────────────────────────────── */
+function showFieldError(fieldId, msg) {
+  const input = document.getElementById(fieldId);
+  const err = document.getElementById(fieldId + 'Error');
+  if (err) { err.textContent = msg; err.style.display = msg ? 'block' : 'none'; }
+  if (input) {
+    if (msg) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', fieldId + 'Error'); }
+    else input.removeAttribute('aria-invalid');
   }
-}
-
-window.addEventListener('scroll', initCounters, { passive: true });
-window.addEventListener('load',   initCounters);
-
-/* ── Form helpers ────────────────────────────────── */
-function showFieldError(id, msg) {
-  const el = document.getElementById(id);
-  if (el) { el.textContent = msg; el.style.display = msg ? 'block' : 'none'; }
-}
-
-function clearFieldErrors() {
-  document.querySelectorAll('.field-error').forEach(el => {
-    el.textContent = '';
-    el.style.display = 'none';
-  });
 }
 
 function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
 }
 
-/* ── Contact form submission ─────────────────────── */
 const contactForm = document.getElementById('contactForm');
-const formStatus  = document.getElementById('formStatus');
+const formStatus = document.getElementById('formStatus');
 
 if (contactForm) {
-  contactForm.addEventListener('submit', async function (e) {
+  contactForm.addEventListener('submit', async e => {
     e.preventDefault();
-    clearFieldErrors();
-
-    const form      = e.target;
+    const form = e.target;
     const submitBtn = document.getElementById('submitBtn');
-    const btnText   = submitBtn.querySelector('.btn-text');
-    const btnLoad   = submitBtn.querySelector('.btn-loading');
+    const btnText = submitBtn.querySelector('.btn-text');
+    const btnLoad = submitBtn.querySelector('.btn-loading');
 
-    // Client-side validation
-    let valid = true;
-    const name    = form.name.value.trim();
-    const email   = form.email.value.trim();
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
     const subject = form.subject.value.trim();
     const message = form.message.value.trim();
 
-    if (!name)              { showFieldError('nameError',    'Please enter your name.');          valid = false; }
-    if (!isValidEmail(email)) { showFieldError('emailError', 'Please enter a valid email address.'); valid = false; }
-    if (!subject)           { showFieldError('subjectError', 'Please enter a subject.');           valid = false; }
-    if (message.length < 10){ showFieldError('messageError', 'Please write a bit more detail.');   valid = false; }
-    if (!valid) return;
+    const errors = {
+      name: name ? '' : 'Please enter your name.',
+      email: isValidEmail(email) ? '' : 'Please enter a valid email address.',
+      subject: subject ? '' : 'Please enter a subject.',
+      message: message.length >= 10 ? '' : 'Please write a bit more detail (at least 10 characters).',
+    };
+    Object.entries(errors).forEach(([id, msg]) => showFieldError(id, msg));
+    const firstBad = Object.keys(errors).find(k => errors[k]);
+    if (firstBad) { document.getElementById(firstBad).focus(); return; }
 
-    // Show loading state
     btnText.style.display = 'none';
     btnLoad.style.display = 'inline-flex';
-    submitBtn.disabled    = true;
-    formStatus.hidden     = true;
-    formStatus.className  = 'form-status';
+    submitBtn.disabled = true;
+    formStatus.hidden = true;
+    formStatus.className = 'form-status';
 
     const payload = {
-      name,
-      email,
-      phone:     form.phone.value.trim(),
-      company:   form.company.value.trim(),
-      subject,
-      message,
-      honeypot:  form.honeypot.value,   // server checks this
+      name, email, subject, message,
+      phone: form.phone.value.trim(),
+      company: form.company.value.trim(),
+      honeypot: form.honeypot.value,
     };
 
     try {
-      // Use relative URL – works on any host without hard-coding
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-
       const contentType = response.headers.get('content-type') || '';
       const result = contentType.includes('application/json')
         ? await response.json()
@@ -185,17 +157,16 @@ if (contactForm) {
 
       formStatus.textContent = result.message;
       formStatus.classList.add('form-status--success');
-      formStatus.hidden = false;
       form.reset();
     } catch (err) {
       formStatus.textContent = err.message || 'Something went wrong. Please call us or try again.';
       formStatus.classList.add('form-status--error');
-      formStatus.hidden = false;
     } finally {
-      btnText.style.display = 'inline';
+      formStatus.hidden = false;
+      formStatus.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      btnText.style.display = 'inline-flex';
       btnLoad.style.display = 'none';
-      submitBtn.disabled    = false;
+      submitBtn.disabled = false;
     }
   });
 }
-
