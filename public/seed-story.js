@@ -144,7 +144,22 @@ function shatter(geo, k, rand) {
    gives clean flat break faces like real broken kernel pieces. */
 function chips(kernelGeo, k, rand) {
   const p = kernelGeo.attributes.position;
-  const cuts = Array.from({ length: k }, (_, i) => (i + (rand() - 0.5) * 0.5) * (2 * Math.PI / k));
+  // Equal-area cuts: measure the kernel's outline radius all the way round,
+  // then place the cuts so every piece covers the same share of the kernel.
+  const BINS = 360, rMax = new Float32Array(BINS);
+  for (let i = 0; i < p.count; i++) {
+    const a = Math.atan2(p.getY(i), p.getX(i)) + Math.PI;
+    const b = Math.min(BINS - 1, Math.floor(a / (2 * Math.PI) * BINS));
+    rMax[b] = Math.max(rMax[b], Math.hypot(p.getX(i), p.getY(i)));
+  }
+  for (let b = 0; b < BINS; b++) if (!rMax[b]) rMax[b] = rMax[(b + BINS - 1) % BINS];
+  let total = 0; const area = Array.from(rMax, r => (total += r * r, total));
+  const cuts = [];
+  for (let s = 0, b = 0; s < k; s++) {
+    const goal = total * s / k;
+    while (area[b] < goal) b++;
+    cuts.push((b / BINS) * 2 * Math.PI - Math.PI);
+  }
   cuts.push(cuts[0] + 2 * Math.PI);
   const sets = cuts.slice(0, k).map(() => []);
   for (let i = 0; i < p.count; i += 2) {
@@ -157,9 +172,7 @@ function chips(kernelGeo, k, rand) {
     const mid = (cuts[s] + cuts[s + 1]) / 2;
     const md = new THREE.Vector3(Math.cos(mid), Math.sin(mid), 0);
     // a jagged break: core points pulled slightly into this wedge, at varied depth
-    for (let j = 0; j < 4; j++) {
-      pts.push(md.clone().multiplyScalar(0.04 + rand() * 0.08).setZ((rand() - 0.5) * 0.5));
-    }
+    for (const z of [-0.22, -0.08, 0.08, 0.22]) pts.push(md.clone().multiplyScalar(0.07).setZ(z));
     const geo = new ConvexGeometry(pts);
     geo.computeBoundingBox();
     const center = geo.boundingBox.getCenter(new THREE.Vector3());
@@ -170,14 +183,14 @@ function chips(kernelGeo, k, rand) {
     for (let i = 0; i < n.count; i += 3) {
       const nx = n.getX(i), ny = n.getY(i), nz = n.getZ(i);
       const isBreak = Math.abs(nz) < 0.55 && (nx * out.x + ny * out.y) < 0.45;
-      c.copy(isBreak ? cream : tan).multiplyScalar(0.92 + rand() * 0.16);
+      c.copy(isBreak ? cream : tan).multiplyScalar(0.96 + rand() * 0.08);
       for (let v = 0; v < 3; v++) { col[(i + v) * 3] = c.r; col[(i + v) * 3 + 1] = c.g; col[(i + v) * 3 + 2] = c.b; }
     }
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
     return {
       geometry: geo, center, dir: out,
       axis: new THREE.Vector3(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize(),
-      spin: 0.8 + rand() * 1.6, delay: rand() * 0.35, lift: rand(),
+      spin: 0.9, delay: 0, lift: s / k,
     };
   });
 }
@@ -238,7 +251,7 @@ function init() {
   // whole kernel, swapped for solid chips the moment it starts to break
   const kernel = new THREE.Mesh(kernelGeo, kernelMat);
   spinner.add(kernel);
-  const chunks = chips(kernelGeo, 7, rand).map(s => {
+  const chunks = chips(kernelGeo, 8, rand).map(s => {
     const m = new THREE.Mesh(s.geometry, chipMat);
     m.position.copy(s.center);
     m.visible = false;
