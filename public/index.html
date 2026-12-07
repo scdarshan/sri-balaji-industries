@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b2a33">
+  <meta name="theme-color" content="#f3ebdd">
 
   <title>Sri Balaji Industries | Tamarind Seed Kernel, Husk &amp; Pieces | Est. 2002</title>
   <meta name="description" content="Sri Balaji Industries processes premium tamarind seed kernel, husk and pieces. Trusted by 500+ clients since 2002. Amarapuram, Andhra Pradesh, India. Bulk enquiries welcome.">
@@ -23,9 +23,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="styles.css?v=5.2">
+  <link rel="stylesheet" href="styles.css?v=6.1">
   <link rel="preload" as="image" href="img/hero-main.webp">
 
   <script type="importmap">
@@ -68,26 +68,26 @@
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#home" class="brand" aria-label="Sri Balaji Industries – home">
-        <img src="img/logo.webp" alt="" width="44" height="44">
+        <img src="img/logo.webp" alt="" width="40" height="40">
         <span class="brand-text">
           <span class="brand-name">Sri Balaji Industries</span>
-          <span class="brand-tag">Tamarind Seed Specialists · Est. 2002</span>
+          <span class="brand-tag">Amarapuram · Est. 2002</span>
         </span>
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#process">Process</a></li>
-          <li><a href="#products">Products</a></li>
-          <li><a href="#leadership">Leadership</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#about"><span class="nav-num">01</span>About</a></li>
+          <li><a href="#process"><span class="nav-num">02</span>Process</a></li>
+          <li><a href="#products"><span class="nav-num">03</span>Products</a></li>
+          <li><a href="#leadership"><span class="nav-num">04</span>Leadership</a></li>
+          <li><a href="#contact"><span class="nav-num">05</span>Contact</a></li>
         </ul>
-        <a href="#contact" class="btn btn-primary btn-sm nav-cta">Request a Quote</a>
+        <a href="#contact" class="btn btn-rust nav-cta">Request a quote <span aria-hidden="true">→</span></a>
       </nav>
 
       <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
-        <span></span><span></span><span></span>
+        <span></span><span></span>
       </button>
     </div>
   </header>
@@ -96,29 +96,37 @@
 
     <!-- ══ Hero ══ -->
     <section id="home" class="hero">
-      <div class="container hero-inner">
+      <div class="container hero-grid">
         <div class="hero-copy reveal">
-          <p class="eyebrow"><i class="fas fa-location-dot" aria-hidden="true"></i> Amarapuram, Andhra Pradesh</p>
-          <h1>Premium tamarind seed products, <span class="accent">processed with care</span> since 2002.</h1>
-          <p class="lead">We supply tamarind seed kernel, husk and pieces in bulk to pharmaceutical and industrial buyers across India.</p>
+          <p class="kicker">Tamarind seed specialists <span class="dot" aria-hidden="true"></span> Andhra Pradesh</p>
+          <h1 class="display">Tamarind seed products, <em>processed with care</em> since 2002.</h1>
+          <p class="lead">From our works in Amarapuram we supply tamarind seed kernel, husk and pieces in bulk to pharmaceutical and industrial buyers across India.</p>
           <div class="hero-actions">
-            <a href="#contact" class="btn btn-primary">Request a Quote</a>
-            <a href="#products" class="btn btn-ghost">View Products <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="#contact" class="btn btn-rust">Request a quote <span aria-hidden="true">→</span></a>
+            <a href="#products" class="link-arrow">See the products</a>
           </div>
-          <ul class="hero-points">
-            <li><i class="fas fa-check" aria-hidden="true"></i> Consistent quality</li>
-            <li><i class="fas fa-check" aria-hidden="true"></i> Bulk orders</li>
-            <li><i class="fas fa-check" aria-hidden="true"></i> Reliable delivery</li>
-          </ul>
         </div>
 
-        <div class="hero-media reveal" aria-hidden="true" data-tilt="10">
-          <img class="hero-img-main" src="img/hero-main.webp" alt="" width="462" height="370" fetchpriority="high">
-          <img class="hero-img-small" src="img/hero-small.webp" alt="" width="640" height="480">
-          <div class="hero-badge">
-            <strong><span class="js-years">24</span>+</strong>
-            <span>years of<br>experience</span>
+        <figure class="hero-figure reveal" data-tilt="5">
+          <div class="arch arch--hero">
+            <img src="img/hero-main.webp" alt="Tamarind seed kernel (pappu) from Sri Balaji Industries" width="462" height="370" fetchpriority="high">
           </div>
+          <div class="coin" aria-hidden="true"><img src="img/hero-small.webp" alt="" width="640" height="480"></div>
+          <div class="seal" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs><path id="sealPath" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs>
+              <text><textPath href="#sealPath">SRI BALAJI INDUSTRIES · AMARAPURAM · EST. 2002 ·</textPath></text>
+            </svg>
+            <span class="seal-core"><strong><span class="js-years">24</span>+</strong><small>years</small></span>
+          </div>
+          <figcaption class="fig-cap">Fig. 01 — Tamarind seed kernel</figcaption>
+        </figure>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Tamarind Seed Kernel</span><i>✦</i><span>Tamarind Seed Husk</span><i>✦</i><span>Tamarind Seed Pieces</span><i>✦</i><span>Bulk Supply</span><i>✦</i>
+          <span>Tamarind Seed Kernel</span><i>✦</i><span>Tamarind Seed Husk</span><i>✦</i><span>Tamarind Seed Pieces</span><i>✦</i><span>Bulk Supply</span><i>✦</i>
         </div>
       </div>
     </section>
@@ -127,25 +135,46 @@
     <section class="stats" aria-label="Company statistics">
       <div class="container stats-grid">
         <div class="stat">
-          <i class="fas fa-calendar-check" aria-hidden="true"></i>
-          <p class="stat-num"><span class="counter js-years" data-target="24">24</span>+</p>
-          <p class="stat-label">Years of experience</p>
+          <p class="stat-num"><span class="counter js-years" data-target="24">24</span><sup>+</sup></p>
+          <p class="stat-label">Years in the trade</p>
         </div>
         <div class="stat">
-          <i class="fas fa-users" aria-hidden="true"></i>
-          <p class="stat-num"><span class="counter" data-target="500">500</span>+</p>
-          <p class="stat-label">Happy clients</p>
+          <p class="stat-num"><span class="counter" data-target="500">500</span><sup>+</sup></p>
+          <p class="stat-label">Clients served</p>
         </div>
         <div class="stat">
-          <i class="fas fa-weight-hanging" aria-hidden="true"></i>
-          <p class="stat-num"><span class="counter" data-target="10">10</span>k+</p>
+          <p class="stat-num"><span class="counter" data-target="10">10</span><sup>k+</sup></p>
           <p class="stat-label">Tons processed</p>
         </div>
         <div class="stat">
-          <i class="fas fa-star" aria-hidden="true"></i>
-          <p class="stat-num"><span class="counter" data-target="99">99</span>%</p>
+          <p class="stat-num"><span class="counter" data-target="99">99</span><sup>%</sup></p>
           <p class="stat-label">Quality rating</p>
         </div>
+      </div>
+    </section>
+
+    <!-- ══ About ══ -->
+    <section id="about" class="section about">
+      <div class="container">
+        <div class="about-grid">
+          <header class="section-head reveal">
+            <p class="kicker"><span class="num">01</span> About us</p>
+            <h2 class="display-2">Two decades of <em>tamarind seed</em> processing.</h2>
+          </header>
+          <div class="about-copy reveal">
+            <p class="dropcap">Sri Balaji Industries was founded in 2002 by <strong>SK Krishnamurthy</strong> with a vision to excel in the tamarind seed processing industry. Under the current leadership of <strong>SK Chandra Shekar</strong>, the company has grown into a trusted name for high-quality tamarind seed kernel, husk and pieces.</p>
+            <p>Over the years we have refined our processing to deliver consistent quality in every batch. Our commitment to quality, innovation and customer satisfaction has made us a preferred partner for businesses across many industries.</p>
+            <a href="#contact" class="link-arrow">Talk to our team</a>
+          </div>
+        </div>
+
+        <ol class="timeline reveal" aria-label="Company milestones">
+          <li><span class="tl-year">2002</span><h3>Founded</h3><p>SK Krishnamurthy establishes Sri Balaji Industries for tamarind seed processing.</p></li>
+          <li><span class="tl-year">2005</span><h3>Expanded</h3><p>Higher capacity with new machinery and more warehouse space.</p></li>
+          <li><span class="tl-year">2010</span><h3>Certified</h3><p>Industry certifications recognising our quality standards.</p></li>
+          <li><span class="tl-year">2015</span><h3>New leadership</h3><p>SK Chandra Shekar takes over as Chairman.</p></li>
+          <li><span class="tl-year">2023</span><h3>Modernised</h3><p>Advanced processing technology to improve product quality.</p></li>
+        </ol>
       </div>
     </section>
 
@@ -155,67 +184,31 @@
         <canvas class="story-canvas" aria-hidden="true"></canvas>
 
         <div class="container story-head">
-          <p class="eyebrow">Our process</p>
-          <h2 id="story-title">From seed to product</h2>
-          <ol class="story-progress" aria-hidden="true"><li>01</li><li>02</li><li>03</li></ol>
+          <p class="kicker"><span class="num">02</span> Our process</p>
+          <h2 id="story-title" class="display-2">From seed <em>to kernel</em></h2>
+          <ol class="story-progress" aria-hidden="true"><li>I</li><li>II</li><li>III</li></ol>
         </div>
 
         <div class="container story-steps">
           <article class="story-step">
-            <p class="story-num">01 · The seed</p>
+            <p class="story-num">I — The seed</p>
             <h3>It starts with a tamarind seed</h3>
             <p>Every batch begins with whole tamarind seeds: hard, glossy and dark brown.</p>
           </article>
           <article class="story-step">
-            <p class="story-num">02 · The husk</p>
+            <p class="story-num">II — The husk</p>
             <h3>The husk comes away</h3>
             <p>The red-brown outer skin is separated from the seed. This becomes our <strong>Tamarind Seed Husk</strong>.</p>
           </article>
           <article class="story-step">
-            <p class="story-num">03 · The kernel</p>
+            <p class="story-num">III — The kernel</p>
             <h3>The kernel inside</h3>
             <p>What remains is the cream-coloured kernel: our <strong>Tamarind Seed Kernel (Pappu)</strong>.</p>
           </article>
         </div>
 
-        <p class="story-hint" aria-hidden="true"><i class="fas fa-arrows-left-right"></i> Drag to turn · scroll to continue</p>
+        <p class="story-hint" aria-hidden="true">Drag to turn · scroll to continue</p>
         <div class="story-bar" aria-hidden="true"><span></span></div>
-      </div>
-    </section>
-
-    <!-- ══ About ══ -->
-    <section id="about" class="section about">
-      <div class="container about-grid">
-        <div class="about-copy reveal">
-          <p class="eyebrow">About us</p>
-          <h2>Two decades in tamarind seed processing</h2>
-          <p>Sri Balaji Industries was founded in 2002 by <strong>SK Krishnamurthy</strong> with a vision to excel in the tamarind seed processing industry. Under the current leadership of <strong>SK Chandra Shekar</strong>, the company has grown into a trusted name for high-quality tamarind seed kernel, husk and pieces.</p>
-          <p>Over the years we have refined our processing to deliver consistent quality in every batch. Our commitment to quality, innovation and customer satisfaction has made us a preferred partner for businesses across many industries.</p>
-          <a href="#contact" class="btn btn-outline">Talk to our team</a>
-        </div>
-
-        <ol class="timeline reveal" aria-label="Company milestones">
-          <li>
-            <span class="tl-year">2002</span>
-            <div><h3>Company founded</h3><p>SK Krishnamurthy establishes Sri Balaji Industries with a focus on tamarind seed processing.</p></div>
-          </li>
-          <li>
-            <span class="tl-year">2005</span>
-            <div><h3>Facilities expanded</h3><p>Higher production capacity with new machinery and more warehouse space.</p></div>
-          </li>
-          <li>
-            <span class="tl-year">2010</span>
-            <div><h3>Quality certification</h3><p>Industry certifications recognising our commitment to quality standards.</p></div>
-          </li>
-          <li>
-            <span class="tl-year">2015</span>
-            <div><h3>New leadership</h3><p>SK Chandra Shekar takes over as Chairman, bringing new vision and growth.</p></div>
-          </li>
-          <li>
-            <span class="tl-year">2023</span>
-            <div><h3>Modern processing</h3><p>Advanced processing technology introduced to further improve product quality.</p></div>
-          </li>
-        </ol>
       </div>
     </section>
 
@@ -224,48 +217,53 @@
       <span id="services" class="anchor-alias" aria-hidden="true"></span>
       <span id="gallery" class="anchor-alias" aria-hidden="true"></span>
       <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Our products</p>
-          <h2>What we process and supply</h2>
-          <p>Every product is cleaned, graded and packed to order for industrial buyers.</p>
-        </div>
+        <header class="section-head section-head--split reveal">
+          <div>
+            <p class="kicker"><span class="num">03</span> Our products</p>
+            <h2 class="display-2">What we process <em>and supply</em>.</h2>
+          </div>
+          <p class="section-note">Every product is cleaned, graded and packed to order for industrial buyers.</p>
+        </header>
 
         <div class="product-grid">
-          <article class="product-card reveal" data-tilt="7">
-            <div class="product-img"><img src="img/kernel.webp" alt="Tamarind seed kernel (pappu)" width="640" height="480" loading="lazy"></div>
-            <div class="product-body">
-              <h3>Tamarind Seed Kernel <span class="muted">(Pappu)</span></h3>
-              <p>High-quality kernels extracted with advanced processing, used in pharmaceutical and industrial applications.</p>
-              <ul class="tags"><li>Pharma</li><li>Industrial</li></ul>
-            </div>
+          <article class="product reveal" data-tilt="5">
+            <div class="arch"><img src="img/kernel.webp" alt="Tamarind seed kernel (pappu)" width="640" height="480" loading="lazy"></div>
+            <p class="product-no">No. 01</p>
+            <h3>Tamarind Seed Kernel <em>(Pappu)</em></h3>
+            <p>High-quality kernels extracted with advanced processing, used in pharmaceutical and industrial applications.</p>
+            <dl class="spec">
+              <div><dt>Uses</dt><dd>Pharma, industrial</dd></div>
+              <div><dt>Supply</dt><dd>Bulk, packed to order</dd></div>
+            </dl>
           </article>
 
-          <article class="product-card reveal" data-tilt="7">
-            <div class="product-img"><img src="img/husk.webp" alt="Tamarind seed husk" width="640" height="480" loading="lazy"></div>
-            <div class="product-body">
-              <h3>Tamarind Seed Husk</h3>
-              <p>Husk processed into valuable by-products used across industries including agriculture and biofuel production.</p>
-              <ul class="tags"><li>Agriculture</li><li>Biofuel</li></ul>
-            </div>
+          <article class="product reveal" data-tilt="5">
+            <div class="arch"><img src="img/husk.webp" alt="Tamarind seed husk" width="640" height="480" loading="lazy"></div>
+            <p class="product-no">No. 02</p>
+            <h3>Tamarind Seed Husk</h3>
+            <p>Husk processed into valuable by-products used across industries including agriculture and biofuel production.</p>
+            <dl class="spec">
+              <div><dt>Uses</dt><dd>Agriculture, biofuel</dd></div>
+              <div><dt>Supply</dt><dd>Bulk, packed to order</dd></div>
+            </dl>
           </article>
 
-          <article class="product-card reveal" data-tilt="7">
-            <div class="product-img"><img src="img/pieces.webp" alt="Tamarind seed pieces" width="640" height="480" loading="lazy"></div>
-            <div class="product-body">
-              <h3>Tamarind Seed Pieces</h3>
-              <p>Precision machinery produces consistent, high-quality seed pieces for specific industrial applications.</p>
-              <ul class="tags"><li>Industrial</li><li>Custom sizes</li></ul>
-            </div>
+          <article class="product reveal" data-tilt="5">
+            <div class="arch"><img src="img/pieces.webp" alt="Tamarind seed pieces" width="640" height="480" loading="lazy"></div>
+            <p class="product-no">No. 03</p>
+            <h3>Tamarind Seed Pieces</h3>
+            <p>Precision machinery produces consistent, high-quality seed pieces for specific industrial applications.</p>
+            <dl class="spec">
+              <div><dt>Uses</dt><dd>Industrial</dd></div>
+              <div><dt>Supply</dt><dd>Custom sizes, bulk</dd></div>
+            </dl>
           </article>
         </div>
 
-        <div class="supply-band reveal" data-tilt="3">
-          <div class="supply-icon" aria-hidden="true"><i class="fas fa-truck-fast"></i></div>
-          <div>
-            <h3>Supply chain management</h3>
-            <p>Reliable procurement, processing and distribution of tamarind seed products across regions, from a single order to regular bulk supply.</p>
-          </div>
-          <a href="#contact" class="btn btn-primary">Enquire now</a>
+        <div class="supply reveal">
+          <p class="kicker kicker--light">Supply chain management</p>
+          <p class="supply-line">Reliable procurement, processing and distribution, <em>from a single order to regular bulk supply.</em></p>
+          <a href="#contact" class="btn btn-paper">Enquire now <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -273,17 +271,17 @@
     <!-- ══ Leadership ══ -->
     <section id="leadership" class="section leadership">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Our leadership</p>
-          <h2>The people behind Sri Balaji Industries</h2>
-        </div>
+        <header class="section-head reveal">
+          <p class="kicker"><span class="num">04</span> Our leadership</p>
+          <h2 class="display-2">The people behind <em>the work</em>.</h2>
+        </header>
         <div class="leader-grid">
-          <figure class="leader leader-wide reveal" data-tilt="5">
-            <img src="img/founders.webp" alt="SK Krishnamurthy, Founder of Sri Balaji Industries, with his wife SK Rajamma" width="600" height="292" loading="lazy">
+          <figure class="leader leader-wide reveal" data-tilt="4">
+            <div class="arch arch--wide"><img src="img/founders.webp" alt="SK Krishnamurthy, Founder of Sri Balaji Industries, with his wife SK Rajamma" width="600" height="292" loading="lazy"></div>
             <figcaption><h3>SK Krishnamurthy &amp; SK Rajamma</h3><p>Founder &amp; his wife</p></figcaption>
           </figure>
-          <figure class="leader reveal" data-tilt="8">
-            <img src="img/chairman.webp" alt="SK Chandra Shekar, Chairman of Sri Balaji Industries" width="480" height="480" loading="lazy">
+          <figure class="leader reveal" data-tilt="6">
+            <div class="arch"><img src="img/chairman.webp" alt="SK Chandra Shekar, Chairman of Sri Balaji Industries" width="480" height="480" loading="lazy"></div>
             <figcaption><h3>SK Chandra Shekar</h3><p>Chairman</p></figcaption>
           </figure>
         </div>
@@ -293,99 +291,78 @@
     <!-- ══ CTA ══ -->
     <section class="cta" aria-label="Call to action">
       <div class="container cta-inner reveal">
-        <div>
-          <h2>Ready to work with us?</h2>
-          <p>Tell us what you need: product, quantity and delivery location. We'll get back with a quote.</p>
-        </div>
+        <h2 class="display-2">Bulk enquiries are <em>always welcome.</em></h2>
+        <p>Tell us the product, quantity and delivery location. We'll come back with a quote.</p>
         <div class="cta-actions">
-          <a href="#contact" class="btn btn-primary">Get in touch</a>
-          <a href="https://wa.me/919440983913" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+          <a href="#contact" class="btn btn-paper">Get in touch <span aria-hidden="true">→</span></a>
+          <a href="https://wa.me/919440983913" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
         </div>
       </div>
     </section>
 
     <!-- ══ Contact ══ -->
     <section id="contact" class="section contact">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <p class="kicker"><span class="num">05</span> Contact</p>
+          <h2 class="display-2">Send us an <em>enquiry</em>.</h2>
+          <p class="contact-lead">Fill in the form, call us, or message us on WhatsApp.</p>
+
+          <dl class="info-list">
+            <div><dt>Call</dt><dd><a href="tel:+919440983913">+91 94409 83913</a><a href="tel:+918374022214">+91 83740 22214</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:sribalajiindustries@gmail.com">sribalajiindustries@gmail.com</a></dd></div>
+            <div><dt>Visit</dt><dd>D.No. 5-63A, Amarapuram – 515281<br>Andhra Pradesh, India</dd></div>
+            <div><dt>Hours</dt><dd>Mon – Fri, 9:00 AM – 6:00 PM<br>Saturday, 9:00 AM – 1:00 PM<br>Sunday closed</dd></div>
+          </dl>
+          <a href="https://wa.me/919440983913" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp"><i class="fab fa-whatsapp" aria-hidden="true"></i> Chat on WhatsApp</a>
+        </div>
+
+        <div class="form-card reveal">
+          <div id="formStatus" role="alert" aria-live="polite" class="form-status" hidden></div>
+          <form id="contactForm" novalidate>
+            <input type="text" name="honeypot" id="honeypot" autocomplete="off" tabindex="-1" aria-hidden="true" class="hp">
+
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Your name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="name" name="name" required autocomplete="name">
+                <span class="field-error" id="nameError"></span>
+              </div>
+              <div class="field">
+                <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" required autocomplete="email" inputmode="email">
+                <span class="field-error" id="emailError"></span>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel">
+              </div>
+              <div class="field">
+                <label for="company">Company</label>
+                <input type="text" id="company" name="company" autocomplete="organization">
+              </div>
+            </div>
+            <div class="field">
+              <label for="subject">Subject <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="subject" name="subject" required placeholder="e.g. Tamarind seed kernel, 10 tons">
+              <span class="field-error" id="subjectError"></span>
+            </div>
+            <div class="field">
+              <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" rows="4" required placeholder="Product, quantity, delivery location and any quality requirements"></textarea>
+              <span class="field-error" id="messageError"></span>
+            </div>
+            <button type="submit" class="btn btn-rust btn-block" id="submitBtn">
+              <span class="btn-text">Send enquiry <span aria-hidden="true">→</span></span>
+              <span class="btn-loading" aria-hidden="true"><i class="fas fa-spinner fa-spin"></i> Sending…</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
       <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Contact us</p>
-          <h2>Send us an enquiry</h2>
-          <p>Fill in the form, call us, or message us on WhatsApp.</p>
-        </div>
-
-        <div class="contact-grid">
-          <div class="card form-card reveal">
-            <div id="formStatus" role="alert" aria-live="polite" class="form-status" hidden></div>
-
-            <form id="contactForm" novalidate>
-              <input type="text" name="honeypot" id="honeypot" autocomplete="off" tabindex="-1" aria-hidden="true" class="hp">
-
-              <div class="form-row">
-                <div class="field">
-                  <label for="name">Your name <span class="req" aria-hidden="true">*</span></label>
-                  <input type="text" id="name" name="name" required autocomplete="name">
-                  <span class="field-error" id="nameError"></span>
-                </div>
-                <div class="field">
-                  <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
-                  <input type="email" id="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com">
-                  <span class="field-error" id="emailError"></span>
-                </div>
-              </div>
-
-              <div class="form-row">
-                <div class="field">
-                  <label for="phone">Phone</label>
-                  <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+91">
-                </div>
-                <div class="field">
-                  <label for="company">Company</label>
-                  <input type="text" id="company" name="company" autocomplete="organization">
-                </div>
-              </div>
-
-              <div class="field">
-                <label for="subject">Subject <span class="req" aria-hidden="true">*</span></label>
-                <input type="text" id="subject" name="subject" required placeholder="e.g. Enquiry about tamarind seed kernel">
-                <span class="field-error" id="subjectError"></span>
-              </div>
-
-              <div class="field">
-                <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
-                <textarea id="message" name="message" rows="5" required placeholder="Product, quantity, delivery location and any quality requirements"></textarea>
-                <span class="field-error" id="messageError"></span>
-              </div>
-
-              <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
-                <span class="btn-text">Send enquiry <i class="fas fa-paper-plane" aria-hidden="true"></i></span>
-                <span class="btn-loading" aria-hidden="true"><i class="fas fa-spinner fa-spin"></i> Sending…</span>
-              </button>
-            </form>
-          </div>
-
-          <aside class="contact-info reveal">
-            <ul class="info-list">
-              <li>
-                <span class="info-icon" aria-hidden="true"><i class="fas fa-location-dot"></i></span>
-                <div><h3>Address</h3><p>D.No. 5-63A, Amarapuram – 515281<br>Andhra Pradesh, India</p></div>
-              </li>
-              <li>
-                <span class="info-icon" aria-hidden="true"><i class="fas fa-phone"></i></span>
-                <div><h3>Phone</h3><p><a href="tel:+919440983913">+91 94409 83913</a><br><a href="tel:+918374022214">+91 83740 22214</a></p></div>
-              </li>
-              <li>
-                <span class="info-icon" aria-hidden="true"><i class="fas fa-envelope"></i></span>
-                <div><h3>Email</h3><p><a href="mailto:sribalajiindustries@gmail.com">sribalajiindustries@gmail.com</a></p></div>
-              </li>
-              <li>
-                <span class="info-icon" aria-hidden="true"><i class="fas fa-clock"></i></span>
-                <div><h3>Business hours</h3><p>Mon – Fri: 9:00 AM – 6:00 PM<br>Saturday: 9:00 AM – 1:00 PM<br>Sunday: Closed</p></div>
-              </li>
-            </ul>
-            <a href="https://wa.me/919440983913" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-block"><i class="fab fa-whatsapp" aria-hidden="true"></i> Chat with us on WhatsApp</a>
-          </aside>
-        </div>
-
         <div class="map reveal">
           <iframe
             title="Sri Balaji Industries location on Google Maps"
@@ -398,47 +375,48 @@
 
   <!-- ══ Footer ══ -->
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <div class="brand">
-          <img src="img/logo.webp" alt="" width="44" height="44">
-          <span class="brand-text">
-            <span class="brand-name">Sri Balaji Industries</span>
-            <span class="brand-tag">Tamarind Seed Specialists · Est. 2002</span>
-          </span>
+    <div class="container">
+      <p class="footer-mark">Sri Balaji <em>Industries</em></p>
+      <div class="footer-grid">
+        <div>
+          <h3>Products</h3>
+          <ul>
+            <li>Tamarind seed kernel</li>
+            <li>Tamarind seed husk</li>
+            <li>Tamarind seed pieces</li>
+            <li>Supply chain management</li>
+          </ul>
         </div>
-        <p>Processing and supplying premium tamarind seed products from Amarapuram, Andhra Pradesh.</p>
+        <div>
+          <h3>Visit</h3>
+          <ul>
+            <li>D.No. 5-63A, Amarapuram</li>
+            <li>Andhra Pradesh 515281</li>
+            <li>India</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="tel:+919440983913">+91 94409 83913</a></li>
+            <li><a href="tel:+918374022214">+91 83740 22214</a></li>
+            <li><a href="mailto:sribalajiindustries@gmail.com">sribalajiindustries@gmail.com</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Index</h3>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#leadership">Leadership</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h3>Quick links</h3>
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#products">Products</a></li>
-          <li><a href="#leadership">Leadership</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
+      <div class="footer-bottom">
+        <p>&copy; <span id="copyrightYear"></span> Sri Balaji Industries. All rights reserved.</p>
+        <a href="#top" class="to-top">Back to top ↑</a>
       </div>
-      <div>
-        <h3>Products</h3>
-        <ul>
-          <li>Tamarind seed kernel</li>
-          <li>Tamarind seed husk</li>
-          <li>Tamarind seed pieces</li>
-          <li>Supply chain management</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Contact</h3>
-        <ul class="footer-contact">
-          <li><i class="fas fa-phone" aria-hidden="true"></i> <a href="tel:+919440983913">+91 94409 83913</a></li>
-          <li><i class="fas fa-phone" aria-hidden="true"></i> <a href="tel:+918374022214">+91 83740 22214</a></li>
-          <li><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:sribalajiindustries@gmail.com">sribalajiindustries@gmail.com</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <p>&copy; <span id="copyrightYear"></span> Sri Balaji Industries. All rights reserved.</p>
-      <a href="#top" class="to-top">Back to top <i class="fas fa-arrow-up" aria-hidden="true"></i></a>
     </div>
   </footer>
 
@@ -450,11 +428,11 @@
   <!-- Bottom action bar (mobile) -->
   <nav class="mobile-bar" aria-label="Quick contact">
     <a href="tel:+919440983913"><i class="fas fa-phone" aria-hidden="true"></i><span>Call</span></a>
-    <a href="https://wa.me/919440983913" target="_blank" rel="noopener noreferrer" class="mb-wa"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
-    <a href="#contact" class="mb-quote"><i class="fas fa-file-pen" aria-hidden="true"></i><span>Get Quote</span></a>
+    <a href="https://wa.me/919440983913" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+    <a href="#contact" class="mb-quote"><span>Get a quote</span><span aria-hidden="true">→</span></a>
   </nav>
 
-  <script src="main.js?v=4"></script>
-  <script type="module" src="seed-story.js?v=10"></script>
+  <script src="main.js?v=5"></script>
+  <script type="module" src="seed-story.js?v=11"></script>
 </body>
 </html>
