@@ -1,14 +1,13 @@
 /* =====================================================
    Sri Balaji Industries – seed-story.js
    Scroll-driven 3D story: one tamarind seed whose husk cracks
-   away, revealing the kernel, which then breaks into pieces.
+   away, revealing the kernel inside.
    Scrolling drives the story; dragging sideways spins the seed.
    Without WebGL (or with reduced motion) the section stays a
    plain list of steps.
    ===================================================== */
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { ConvexGeometry } from 'three/addons/geometries/ConvexGeometry.js';
 
 const section = document.getElementById('process');
 const canvas = section && section.querySelector('.story-canvas');
@@ -139,62 +138,6 @@ function shatter(geo, k, rand) {
   });
 }
 
-/* Break the kernel into solid chips: each chip is the convex hull of the
-   kernel's surface points in one wedge plus points near the core, which
-   gives clean flat break faces like real broken kernel pieces. */
-function chips(kernelGeo, k, rand) {
-  const p = kernelGeo.attributes.position;
-  // Equal-area cuts: measure the kernel's outline radius all the way round,
-  // then place the cuts so every piece covers the same share of the kernel.
-  const BINS = 360, rMax = new Float32Array(BINS);
-  for (let i = 0; i < p.count; i++) {
-    const a = Math.atan2(p.getY(i), p.getX(i)) + Math.PI;
-    const b = Math.min(BINS - 1, Math.floor(a / (2 * Math.PI) * BINS));
-    rMax[b] = Math.max(rMax[b], Math.hypot(p.getX(i), p.getY(i)));
-  }
-  for (let b = 0; b < BINS; b++) if (!rMax[b]) rMax[b] = rMax[(b + BINS - 1) % BINS];
-  let total = 0; const area = Array.from(rMax, r => (total += r * r, total));
-  const cuts = [];
-  for (let s = 0, b = 0; s < k; s++) {
-    const goal = total * s / k;
-    while (area[b] < goal) b++;
-    cuts.push((b / BINS) * 2 * Math.PI - Math.PI);
-  }
-  cuts.push(cuts[0] + 2 * Math.PI);
-  const sets = cuts.slice(0, k).map(() => []);
-  for (let i = 0; i < p.count; i += 2) {
-    let a = Math.atan2(p.getY(i), p.getX(i));
-    while (a < cuts[0]) a += 2 * Math.PI;
-    for (let s = 0; s < k; s++) if (a < cuts[s + 1]) { sets[s].push(new THREE.Vector3(p.getX(i), p.getY(i), p.getZ(i))); break; }
-  }
-  const tan = new THREE.Color('#b98a4c'), cream = new THREE.Color('#e8d3a6'), c = new THREE.Color();
-  return sets.map((pts, s) => {
-    const mid = (cuts[s] + cuts[s + 1]) / 2;
-    const md = new THREE.Vector3(Math.cos(mid), Math.sin(mid), 0);
-    // a jagged break: core points pulled slightly into this wedge, at varied depth
-    for (const z of [-0.22, -0.08, 0.08, 0.22]) pts.push(md.clone().multiplyScalar(0.07).setZ(z));
-    const geo = new ConvexGeometry(pts);
-    geo.computeBoundingBox();
-    const center = geo.boundingBox.getCenter(new THREE.Vector3());
-    geo.translate(-center.x, -center.y, -center.z);
-    // break faces (facing sideways, not outward) are pale cream; the rest keeps the kernel's tan
-    const n = geo.attributes.normal, col = new Float32Array(n.count * 3);
-    const out = new THREE.Vector3(center.x, center.y, 0).normalize();
-    for (let i = 0; i < n.count; i += 3) {
-      const nx = n.getX(i), ny = n.getY(i), nz = n.getZ(i);
-      const isBreak = Math.abs(nz) < 0.55 && (nx * out.x + ny * out.y) < 0.45;
-      c.copy(isBreak ? cream : tan).multiplyScalar(0.96 + rand() * 0.08);
-      for (let v = 0; v < 3; v++) { col[(i + v) * 3] = c.r; col[(i + v) * 3 + 1] = c.g; col[(i + v) * 3 + 2] = c.b; }
-    }
-    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    return {
-      geometry: geo, center, dir: out,
-      axis: new THREE.Vector3(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize(),
-      spin: 0.9, delay: 0, lift: s / k,
-    };
-  });
-}
-
 /* ── scene ───────────────────────────────────────── */
 function init() {
   section.classList.add('story--3d');
@@ -229,7 +172,6 @@ function init() {
     envMapIntensity: 0.6, side: THREE.DoubleSide, transparent: true,
   });
   const kernelMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82, envMapIntensity: 0.35 });
-  const chipMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, flatShading: true, envMapIntensity: 0.3 });
 
   /* model */
   const model = new THREE.Group();
@@ -248,16 +190,7 @@ function init() {
 
   const kernelGeo = seedGeometry(0.93, 0.03, 0.4);
   paintKernel(kernelGeo);
-  // whole kernel, swapped for solid chips the moment it starts to break
-  const kernel = new THREE.Mesh(kernelGeo, kernelMat);
-  spinner.add(kernel);
-  const chunks = chips(kernelGeo, 8, rand).map(s => {
-    const m = new THREE.Mesh(s.geometry, chipMat);
-    m.position.copy(s.center);
-    m.visible = false;
-    spinner.add(m);
-    return { ...s, mesh: m };
-  });
+  spinner.add(new THREE.Mesh(kernelGeo, kernelMat));
 
   /* soft floor shadow */
   const sc = document.createElement('canvas');
@@ -339,8 +272,7 @@ function init() {
 
     if (!dragging) { spinVel *= 0.94; spin += spinVel; }
 
-    const husk = smooth(0.2, 0.46, prog);
-    const split = smooth(0.7, 0.94, prog);
+    const husk = smooth(0.28, 0.62, prog);
 
     spinner.rotation.y = prog * Math.PI * 2 + spin + Math.sin(time * 0.5) * 0.12;
     spinner.rotation.x = -0.32 + Math.sin(time * 0.35) * 0.05;
@@ -359,22 +291,7 @@ function init() {
       s.mesh.visible = o > 0.01;
     });
 
-    const broken = split > 0.015;
-    kernel.visible = !broken;
-    chunks.forEach(c => {
-      c.mesh.visible = broken;
-      const h = smooth(c.delay * 0.4, 1, split);
-      c.mesh.position.copy(c.center)
-        .addScaledVector(c.dir, h * 0.75 * spreadScale)
-        .add({ x: 0, y: Math.sin(time * 1.3 + c.lift * 6) * 0.04 * h, z: 0 });
-      q.setFromAxisAngle(c.axis, h * c.spin * 0.35);
-      c.mesh.quaternion.copy(q);
-    });
-
-    shadow.scale.setScalar(1 + split * 0.6 * spreadScale);
-    shadow.material.opacity = 0.85 - split * 0.3;
-
-    setStep(prog < 0.2 ? 0 : prog < 0.47 ? 1 : prog < 0.7 ? 2 : 3);
+    setStep(prog < 0.28 ? 0 : prog < 0.62 ? 1 : 2);
     const bar = section.querySelector('.story-bar span');
     if (bar) bar.style.transform = `scaleX(${prog.toFixed(3)})`;
 

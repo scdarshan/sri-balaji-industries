@@ -416,7 +416,7 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; color: var(--navy-
 .story-step strong { color: var(--gold-400); font-weight: 600; }
 .story-num { font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-500); }
 
-.story--3d { height: 440vh; }
+.story--3d { height: 340vh; }
 .story--3d .story-stage {
   position: sticky; top: var(--header-h); padding: 0; overflow: hidden;
   height: calc(100vh - var(--header-h));
@@ -454,7 +454,7 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; color: var(--navy-
 .story-bar span { display: block; height: 100%; background: var(--gold-500); transform-origin: 0 50%; transform: scaleX(0); }
 
 @media (min-width: 900px) {
-  .story--3d { height: 460vh; }
+  .story--3d { height: 360vh; }
   .story--3d .story-head { padding-top: 48px; }
   .story--3d .story-steps { top: 50%; bottom: auto; }
   .story--3d .story-step {
