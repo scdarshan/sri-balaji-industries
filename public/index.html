@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="styles.css?v=3.2">
+  <link rel="stylesheet" href="styles.css?v=4.1">
   <link rel="preload" as="image" href="img/hero-main.webp">
 
   <script type="application/ld+json">
@@ -105,7 +105,7 @@
           </ul>
         </div>
 
-        <div class="hero-media reveal" aria-hidden="true">
+        <div class="hero-media reveal" aria-hidden="true" data-tilt="10">
           <img class="hero-img-main" src="img/hero-main.webp" alt="" width="462" height="370" fetchpriority="high">
           <img class="hero-img-small" src="img/hero-small.webp" alt="" width="640" height="480">
           <div class="hero-badge">
@@ -190,7 +190,7 @@
         </div>
 
         <div class="product-grid">
-          <article class="product-card reveal">
+          <article class="product-card reveal" data-tilt="7">
             <div class="product-img"><img src="img/kernel.webp" alt="Tamarind seed kernel (pappu)" width="640" height="480" loading="lazy"></div>
             <div class="product-body">
               <h3>Tamarind Seed Kernel <span class="muted">(Pappu)</span></h3>
@@ -199,7 +199,7 @@
             </div>
           </article>
 
-          <article class="product-card reveal">
+          <article class="product-card reveal" data-tilt="7">
             <div class="product-img"><img src="img/husk.webp" alt="Tamarind seed husk" width="640" height="480" loading="lazy"></div>
             <div class="product-body">
               <h3>Tamarind Seed Husk</h3>
@@ -208,7 +208,7 @@
             </div>
           </article>
 
-          <article class="product-card reveal">
+          <article class="product-card reveal" data-tilt="7">
             <div class="product-img"><img src="img/pieces.webp" alt="Tamarind seed pieces" width="640" height="480" loading="lazy"></div>
             <div class="product-body">
               <h3>Tamarind Seed Pieces</h3>
@@ -218,7 +218,7 @@
           </article>
         </div>
 
-        <div class="supply-band reveal">
+        <div class="supply-band reveal" data-tilt="3">
           <div class="supply-icon" aria-hidden="true"><i class="fas fa-truck-fast"></i></div>
           <div>
             <h3>Supply chain management</h3>
@@ -237,11 +237,11 @@
           <h2>The people behind Sri Balaji Industries</h2>
         </div>
         <div class="leader-grid">
-          <figure class="leader leader-wide reveal">
+          <figure class="leader leader-wide reveal" data-tilt="5">
             <img src="img/founders.webp" alt="SK Krishnamurthy, Founder of Sri Balaji Industries, with his wife SK Rajamma" width="600" height="292" loading="lazy">
             <figcaption><h3>SK Krishnamurthy &amp; SK Rajamma</h3><p>Founder &amp; his wife</p></figcaption>
           </figure>
-          <figure class="leader reveal">
+          <figure class="leader reveal" data-tilt="8">
             <img src="img/chairman.webp" alt="SK Chandra Shekar, Chairman of Sri Balaji Industries" width="480" height="480" loading="lazy">
             <figcaption><h3>SK Chandra Shekar</h3><p>Chairman</p></figcaption>
           </figure>
@@ -413,6 +413,7 @@
     <a href="#contact" class="mb-quote"><i class="fas fa-file-pen" aria-hidden="true"></i><span>Get Quote</span></a>
   </nav>
 
-  <script src="main.js?v=3"></script>
+  <script src="main.js?v=4"></script>
+  <script type="module" src="hero-3d.js?v=4"></script>
 </body>
 </html>

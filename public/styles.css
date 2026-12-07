@@ -217,7 +217,7 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; color: var(--navy-
   background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
   transition: transform .25s, box-shadow .25s;
 }
-.product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.product-card:hover { box-shadow: var(--shadow); }
 .product-img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--line); }
 .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
 .product-card:hover .product-img img { transform: scale(1.05); }
@@ -325,7 +325,7 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; color: var(--navy-
 .mobile-bar .mb-quote { background: var(--gold-500); color: var(--navy-900); }
 
 /* Reveal-on-scroll */
-.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.js .reveal { opacity: 0; transform: perspective(1000px) translateY(36px) rotateX(14deg); transform-origin: 50% 0; transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
 .js .reveal.in { opacity: 1; transform: none; }
 
 /* ── Small phones ──────────────────────────────── */
@@ -401,7 +401,54 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; color: var(--navy-
   .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1.3fr; gap: 40px; }
 }
 
+/* ── 3D layer ──────────────────────────────────── */
+.hero-3d {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+  opacity: 0; transition: opacity 1.2s ease;
+}
+.hero-3d.ready { opacity: 1; }
+.hero-inner { position: relative; z-index: 1; }
+.hero-copy { text-shadow: 0 2px 18px rgba(6, 26, 32, .55); }
+
+/* Depth inside the hero photo stack */
+.hero-media { transform-style: preserve-3d; }
+.hero-img-small { transform: translateZ(60px); }
+.hero-badge { transform: translateZ(90px); }
+.hero-img-main { transform: translateZ(0); }
+
+/* Tilt (only applied by JS on mouse/trackpad devices) */
+.tilt, .js .reveal.tilt.in {
+  --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%;
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .3s, opacity .8s ease;
+  will-change: transform;
+}
+.js .reveal.tilt:not(.in) { transform: perspective(1000px) translateY(36px) rotateX(14deg); }
+.tilt.tilting, .js .reveal.tilt.tilting { transition: transform .12s linear, box-shadow .3s; }
+.tilt-glare {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3;
+  background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, .28), transparent 55%);
+  opacity: 0; transition: opacity .3s; mix-blend-mode: soft-light;
+}
+.tilt.tilting .tilt-glare { opacity: 1; }
+.hero-media .tilt-glare { display: none; }
+.tilt.tilting .product-body, .tilt.tilting figcaption { transform: translateZ(30px); }
+.product-body, .leader figcaption { transition: transform .4s ease; }
+.tilt.tilting { box-shadow: 0 30px 50px rgba(6, 26, 32, .22); }
+.hero-media.tilt.tilting { box-shadow: none; }
+
+/* Stat icons spin in 3D on hover */
+.stat i { display: inline-block; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.stat:hover i { transform: perspective(300px) rotateY(360deg); }
+
+/* Buttons get a lift */
+.btn-primary:hover, .btn-whatsapp:hover { transform: translateY(-2px); }
+
 @media (prefers-reduced-motion: reduce) {
+  .hero-3d { display: none; }
+  .tilt { transform: none !important; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .js .reveal { opacity: 1; transform: none; }

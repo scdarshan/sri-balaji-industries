@@ -170,3 +170,41 @@ if (contactForm) {
     }
   });
 }
+
+/* ── 3D tilt on cards and photos (mouse/trackpad only) ── */
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+if (finePointer && !reduceMotion) {
+  document.querySelectorAll('[data-tilt]').forEach(el => {
+    const max = parseFloat(el.dataset.tilt) || 8;
+    let frame = 0;
+
+    el.classList.add('tilt');
+    if (!el.querySelector('.tilt-glare')) {
+      const glare = document.createElement('span');
+      glare.className = 'tilt-glare';
+      glare.setAttribute('aria-hidden', 'true');
+      el.appendChild(glare);
+    }
+
+    el.addEventListener('pointerenter', () => el.classList.add('tilting'));
+    el.addEventListener('pointermove', e => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        el.style.setProperty('--rx', ((0.5 - py) * max * 2).toFixed(2) + 'deg');
+        el.style.setProperty('--ry', ((px - 0.5) * max * 2).toFixed(2) + 'deg');
+        el.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+        el.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+      });
+    });
+    el.addEventListener('pointerleave', () => {
+      cancelAnimationFrame(frame);
+      el.classList.remove('tilting');
+      el.style.setProperty('--rx', '0deg');
+      el.style.setProperty('--ry', '0deg');
+    });
+  });
+}
