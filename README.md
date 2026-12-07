@@ -24,4 +24,7 @@ Once a domain is bought and verified in Resend, set `EMAIL_FROM` to an address o
 
 ## Deploy
 
-Hosted on Render as a Node web service: build `npm install`, start `npm start`, and set the variables from `.env.example`.
+Hosted on Vercel at https://sri-balaji-industries-7bfw.vercel.app. Every push to `main` deploys automatically.
+Vercel serves `public/` as static files and runs `server.js` for `/api/contact`.
+Set the variables from `.env.example` under Project Settings > Environment Variables.
+If `RESEND_API_KEY` is missing, the site still loads, but the contact form replies that email is unavailable.

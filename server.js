@@ -9,14 +9,19 @@ const cors     = require('cors');
 const path     = require('path');
 const { Resend } = require('resend');
 
-/* ─── Resend client ─── */
-const resend = new Resend(process.env.RESEND_API_KEY);
+/* ─── Resend client ───
+   Created only when a key is set: without one the Resend library throws
+   at startup, which would take the whole website down, not just email. */
+const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
+if (!resend) {
+  console.warn('RESEND_API_KEY is not set: the site will run, but the contact form cannot send email.');
+}
 
 /* ─── App setup ─── */
 const app  = express();
 const PORT = process.env.PORT || 3001;
 
-// Trust the first proxy hop (required for correct client IP on Render)
+// Trust the first proxy hop (required for correct client IP behind Vercel/Render)
 app.set('trust proxy', 1);
 
 /* ─── CORS ─── */
@@ -139,6 +144,12 @@ app.post('/api/contact', rateLimiter, async (req, res) => {
   const safeSubject = escapeHtml(cleanSubject);
   const safeMessage = escapeHtml(message.trim().slice(0, 3000));
 
+  if (!resend) {
+    return res.status(503).json({
+      error: 'Our email form is temporarily unavailable. Please call us or message us on WhatsApp.',
+    });
+  }
+
   try {
     const data = await resend.emails.send({
       from:     process.env.EMAIL_FROM || 'Sri Balaji Industries <onboarding@resend.dev>',
@@ -205,7 +216,7 @@ app.post('/api/contact', rateLimiter, async (req, res) => {
   }
 });
 
-/* ─── Health check (for Render uptime monitoring) ─── */
+/* ─── Health check (for uptime monitoring) ─── */
 app.get('/health', (_req, res) => res.status(200).json({ status: 'ok', timestamp: new Date().toISOString() }));
 
 /* ─── Fallback: serve index.html for any unknown GET ─── */

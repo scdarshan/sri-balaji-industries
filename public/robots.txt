@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sri-balaji-industries.onrender.com/sitemap.xml
+Sitemap: https://sri-balaji-industries-7bfw.vercel.app/sitemap.xml
 
