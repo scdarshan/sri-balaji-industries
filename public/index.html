@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="styles.css?v=6.4">
+  <link rel="stylesheet" href="styles.css?v=6.5">
   <link rel="preload" as="image" href="img/hero-main.webp">
 
   <script type="importmap">
@@ -125,8 +125,8 @@
 
       <div class="marquee" aria-hidden="true">
         <div class="marquee-track">
-          <span>Tamarind Seed Kernel</span><i>✦</i><span>Tamarind Seed Husk</span><i>✦</i><span>Tamarind Seed Pieces</span><i>✦</i><span>Bulk Supply</span><i>✦</i>
-          <span>Tamarind Seed Kernel</span><i>✦</i><span>Tamarind Seed Husk</span><i>✦</i><span>Tamarind Seed Pieces</span><i>✦</i><span>Bulk Supply</span><i>✦</i>
+          <a href="#product-kernel" tabindex="-1" draggable="false"><span>Tamarind Seed Kernel</span></a><i>✦</i><a href="#product-husk" tabindex="-1" draggable="false"><span>Tamarind Seed Husk</span></a><i>✦</i><a href="#product-pieces" tabindex="-1" draggable="false"><span>Tamarind Seed Pieces</span></a><i>✦</i><a href="#supply" tabindex="-1" draggable="false"><span>Bulk Supply</span></a><i>✦</i>
+          <a href="#product-kernel" tabindex="-1" draggable="false"><span>Tamarind Seed Kernel</span></a><i>✦</i><a href="#product-husk" tabindex="-1" draggable="false"><span>Tamarind Seed Husk</span></a><i>✦</i><a href="#product-pieces" tabindex="-1" draggable="false"><span>Tamarind Seed Pieces</span></a><i>✦</i><a href="#supply" tabindex="-1" draggable="false"><span>Bulk Supply</span></a><i>✦</i>
         </div>
       </div>
     </section>
@@ -226,7 +226,7 @@
         </header>
 
         <div class="product-grid">
-          <article class="product reveal" data-tilt="5">
+          <article class="product reveal" id="product-kernel" data-tilt="5">
             <div class="arch"><img src="img/kernel.webp" alt="Tamarind seed kernel (pappu)" width="640" height="480" loading="lazy"></div>
             <p class="product-no">No. 01</p>
             <h3>Tamarind Seed Kernel <em>(Pappu)</em></h3>
@@ -237,7 +237,7 @@
             </dl>
           </article>
 
-          <article class="product reveal" data-tilt="5">
+          <article class="product reveal" id="product-husk" data-tilt="5">
             <div class="arch"><img src="img/husk.webp" alt="Tamarind seed husk" width="640" height="480" loading="lazy"></div>
             <p class="product-no">No. 02</p>
             <h3>Tamarind Seed Husk</h3>
@@ -248,7 +248,7 @@
             </dl>
           </article>
 
-          <article class="product reveal" data-tilt="5">
+          <article class="product reveal" id="product-pieces" data-tilt="5">
             <div class="arch"><img src="img/pieces.webp" alt="Tamarind seed pieces" width="640" height="480" loading="lazy"></div>
             <p class="product-no">No. 03</p>
             <h3>Tamarind Seed Pieces</h3>
@@ -260,7 +260,7 @@
           </article>
         </div>
 
-        <div class="supply reveal">
+        <div class="supply reveal" id="supply">
           <p class="kicker kicker--light">Supply chain management</p>
           <p class="supply-line">Reliable procurement, processing and distribution, <em>from a single order to regular bulk supply.</em></p>
           <a href="#contact" class="btn btn-paper">Enquire now <span aria-hidden="true">→</span></a>
@@ -432,7 +432,7 @@
     <a href="#contact" class="mb-quote"><span>Get a quote</span><span aria-hidden="true">→</span></a>
   </nav>
 
-  <script src="main.js?v=7"></script>
+  <script src="main.js?v=9"></script>
   <script type="module" src="seed-story.js?v=11"></script>
 </body>
 </html>

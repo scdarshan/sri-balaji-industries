@@ -219,7 +219,7 @@ if (finePointer && !reduceMotion) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let half = track.scrollWidth / 2;
   let x = 0, vel = 0, last = performance.now();
-  let dragging = false, startX = 0, startY = 0, lastX = 0, lastT = 0, decided = false, horizontal = false;
+  let moved = false, mouse = false, dragging = false, startX = 0, startY = 0, lastX = 0, lastT = 0, decided = false, horizontal = false;
   const autoSpeed = () => (reduced ? 0 : half / 48); // px per second, same pace as before
 
   const wrap = () => { if (half > 0) { x %= half; if (x > 0) x -= half; } };
@@ -242,18 +242,18 @@ if (finePointer && !reduceMotion) {
 
   marquee.addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
-    dragging = true; decided = e.pointerType === 'mouse'; horizontal = decided;
+    dragging = true; decided = false; horizontal = false; moved = false; mouse = e.pointerType === 'mouse';
     startX = lastX = e.clientX; startY = e.clientY; lastT = performance.now(); vel = 0;
-    if (horizontal) { marquee.setPointerCapture(e.pointerId); marquee.classList.add('is-dragging'); }
   });
   marquee.addEventListener('pointermove', e => {
     if (!dragging) return;
     if (!decided) {
       const dx = Math.abs(e.clientX - startX), dy = Math.abs(e.clientY - startY);
       if (dx < 6 && dy < 6) return;
-      decided = true; horizontal = dx > dy;
+      decided = true; horizontal = mouse || dx > dy; moved = true;
       if (!horizontal) { dragging = false; return; } // vertical swipe: let the page scroll
-      marquee.setPointerCapture(e.pointerId); marquee.classList.add('is-dragging');
+      try { marquee.setPointerCapture(e.pointerId); } catch (_) {}
+      marquee.classList.add('is-dragging');
     }
     const now = performance.now(), d = e.clientX - lastX;
     x += d;
@@ -267,6 +267,20 @@ if (finePointer && !reduceMotion) {
     vel = Math.max(-2500, Math.min(2500, vel));
   };
   marquee.addEventListener('pointerup', end);
+  // a tap opens the product; a drag only moves the ticker
+  marquee.addEventListener('click', e => {
+    e.preventDefault();
+    if (moved) { moved = false; return; }
+    const link = e.target.closest('a[href^="#"]');
+    const target = link && document.querySelector(link.hash);
+    if (!target) return;
+    target.classList.add('in'); // show it now; ignore its fade-in offset when measuring
+    const shift = new DOMMatrix(getComputedStyle(target).transform).m42 || 0;
+    const header = document.querySelector('.site-header');
+    const y = target.getBoundingClientRect().top + window.scrollY - shift - (header ? header.offsetHeight : 0) - 12;
+    window.scrollTo({ top: Math.max(0, y), behavior: reduced ? 'auto' : 'smooth' });
+    history.replaceState(null, '', link.hash);
+  }, true);
   marquee.addEventListener('pointercancel', end);
 })();
 
