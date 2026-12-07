@@ -208,3 +208,64 @@ if (finePointer && !reduceMotion) {
     });
   });
 }
+
+// ── Ticker: auto-scrolls, and can be dragged or swiped by hand ──
+(() => {
+  const marquee = document.querySelector('.marquee');
+  const track = marquee && marquee.querySelector('.marquee-track');
+  if (!track) return;
+  marquee.classList.add('marquee--js');
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let half = track.scrollWidth / 2;
+  let x = 0, vel = 0, last = performance.now();
+  let dragging = false, startX = 0, startY = 0, lastX = 0, lastT = 0, decided = false, horizontal = false;
+  const autoSpeed = () => (reduced ? 0 : half / 48); // px per second, same pace as before
+
+  const wrap = () => { if (half > 0) { x %= half; if (x > 0) x -= half; } };
+
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (!dragging) {
+      // momentum fades back into the gentle auto-scroll
+      vel += (-autoSpeed() - vel) * Math.min(1, dt * 2.5);
+      x += vel * dt;
+    }
+    wrap();
+    track.style.transform = `translate3d(${x}px,0,0)`;
+    requestAnimationFrame(frame);
+  }
+  vel = -autoSpeed();
+  requestAnimationFrame(frame);
+  addEventListener('resize', () => { half = track.scrollWidth / 2; });
+  document.fonts && document.fonts.ready.then(() => { half = track.scrollWidth / 2; });
+
+  marquee.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    dragging = true; decided = e.pointerType === 'mouse'; horizontal = decided;
+    startX = lastX = e.clientX; startY = e.clientY; lastT = performance.now(); vel = 0;
+    if (horizontal) { marquee.setPointerCapture(e.pointerId); marquee.classList.add('is-dragging'); }
+  });
+  marquee.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    if (!decided) {
+      const dx = Math.abs(e.clientX - startX), dy = Math.abs(e.clientY - startY);
+      if (dx < 6 && dy < 6) return;
+      decided = true; horizontal = dx > dy;
+      if (!horizontal) { dragging = false; return; } // vertical swipe: let the page scroll
+      marquee.setPointerCapture(e.pointerId); marquee.classList.add('is-dragging');
+    }
+    const now = performance.now(), d = e.clientX - lastX;
+    x += d;
+    vel = d / Math.max(0.008, (now - lastT) / 1000);
+    lastX = e.clientX; lastT = now;
+  });
+  const end = () => {
+    if (!dragging) return;
+    dragging = false; marquee.classList.remove('is-dragging');
+    if (performance.now() - lastT > 80) vel = 0; // finger stopped before lifting
+    vel = Math.max(-2500, Math.min(2500, vel));
+  };
+  marquee.addEventListener('pointerup', end);
+  marquee.addEventListener('pointercancel', end);
+})();
