@@ -13,6 +13,14 @@ document.querySelectorAll('.js-years').forEach(el => {
   if (el.dataset.target) el.dataset.target = years;
 });
 
+/* ── Header: border/shadow once the page scrolls ───── */
+const header = document.querySelector('.site-header');
+if (header) {
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
+
 /* ── Mobile menu ───────────────────────────────────── */
 const menuBtn = document.querySelector('.menu-toggle');
 const nav = document.getElementById('site-nav');
@@ -289,7 +297,7 @@ if (finePointer && !reduceMotion) {
   const bar = document.querySelector('.mobile-bar');
   if (!bar) return;
   const zones = [
-    ['.story', 'dark'], ['.supply', 'dark'], ['.cta', 'rust'], ['.site-footer', 'dark'],
+    ['.story', 'dark'], ['.supply', 'dark'], ['.cta-inner', 'gold'], ['.marquee', 'dark'], ['.site-footer', 'dark'],
   ].map(([sel, tone]) => [document.querySelector(sel), tone]).filter(([el]) => el);
   let ticking = false;
   function update() {
